@@ -1,26 +1,36 @@
 import ActivityKit
 import Foundation
+import os
 
 /// The countdown on the lock screen and in the Dynamic Island.
 @MainActor
 final class WalkActivity {
     private var activity: Activity<WalkActivityAttributes>?
     private var queue: Task<Void, Never>?
+    private let log = Logger(subsystem: "LetsWalk", category: "activity")
 
     func show(_ state: WalkActivityAttributes.ContentState) {
         let content = ActivityContent(state: state, staleDate: state.pausedRemaining == nil ? state.legEnd.addingTimeInterval(5) : nil)
         if let activity {
             enqueue { await activity.update(content) }
         } else if ActivityAuthorizationInfo().areActivitiesEnabled {
-            activity = try? Activity.request(attributes: WalkActivityAttributes(), content: content)
+            do {
+                activity = try Activity.request(attributes: WalkActivityAttributes(), content: content)
+                log.notice("activity started")
+            } catch {
+                log.error("activity refused: \(error.localizedDescription, privacy: .public)")
+            }
+        } else {
+            log.notice("activities are switched off")
         }
     }
 
     /// Also clears any left behind if the app was closed mid-walk.
     func endAll() {
         activity = nil
+        let leftovers = Activity<WalkActivityAttributes>.activities   // listed now, so a walk started next is not ended too
         enqueue {
-            for old in Activity<WalkActivityAttributes>.activities { await old.end(nil, dismissalPolicy: .immediate) }
+            for old in leftovers { await old.end(nil, dismissalPolicy: .immediate) }
         }
     }
 

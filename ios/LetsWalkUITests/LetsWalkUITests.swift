@@ -46,6 +46,13 @@ final class LetsWalkUITests: XCTestCase {
         XCTAssertNotEqual(text("left").label, held, "resume must run the timer")
         XCUIDevice.shared.press(.home)
         sleep(4); shot("5-background")
+        lockAndWake()
+        shot("5b-locked")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let round = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Round 1 of 5'")).firstMatch
+        let shown = round.waitForExistence(timeout: 5)
+        if !shown { print("SPRINGBOARD " + springboard.debugDescription.replacingOccurrences(of: "\n", with: "\nSPRINGBOARD ")) }
+        XCTAssertTrue(shown, "the countdown must show on the lock screen")
         app.activate()
         sleep(1)
         app.buttons["end"].tap()
@@ -71,6 +78,14 @@ final class LetsWalkUITests: XCTestCase {
         app.buttons["end"].tap()
         app.alerts.buttons["End walk"].tap()
         wait(text("doneTitle"), "Walk ended")
+    }
+
+    private func lockAndWake() {
+        let press = NSSelectorFromString("pressLockButton")
+        XCUIDevice.shared.perform(press)
+        sleep(2)
+        XCUIDevice.shared.perform(press)
+        sleep(2)
     }
 
     /// A whole 30 minute walk at 90 times speed.
