@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   release-build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 20
     defaults: { run: { working-directory: ios } }
     steps:
@@ -24,7 +24,7 @@ jobs:
         if: failure()
         run: grep -E "error:" build.log | sort -u | head -20 | sed 's/^/::error::/'
   test:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 35
     defaults: { run: { working-directory: ios } }
     steps:

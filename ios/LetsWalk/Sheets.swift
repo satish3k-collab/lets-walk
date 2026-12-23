@@ -28,8 +28,8 @@ struct FirstPaceSheet: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, minHeight: 124)
-            .foregroundStyle(light ? .black : .white)
-            .background(light ? .white : .black, in: RoundedRectangle(cornerRadius: 22))
+            .foregroundStyle(light ? Color.black : Color.white)
+            .background(light ? Color.white : Color.black, in: RoundedRectangle(cornerRadius: 22))
             .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(.white, lineWidth: 2))
         }
         .accessibilityIdentifier("ask-\(pace.rawValue)")
@@ -99,7 +99,7 @@ struct GuideSheet: View {
 
     private func row(_ title: String, _ text: String, filled: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Circle().fill(filled ? .white : .clear).strokeBorder(.white, lineWidth: 2).frame(width: 20, height: 20).padding(.top, 2)
+            Circle().fill(filled ? Color.white : Color.clear).strokeBorder(.white, lineWidth: 2).frame(width: 20, height: 20).padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)
                 Text(text)

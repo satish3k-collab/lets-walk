@@ -32,14 +32,14 @@ struct Disc: View {
                     .rotationEffect(.degrees(-90))
             }
             ZStack {
-                Circle().fill(isDark ? Color(white: 0.09) : .white)
+                Circle().fill(isDark ? Color(white: 0.09) : Color.white)
                 Image("Shoe").resizable().scaledToFit().opacity(1 - min(1, progress * 1.7))
                 VStack(spacing: size * 0.02) {
                     Text(big).font(.system(size: size * 0.25, weight: .semibold)).monospacedDigit().tracking(-size * 0.01)
                         .accessibilityIdentifier("timer")
                     Text(small).font(.system(size: max(14, size * 0.05), weight: .semibold))
                 }
-                .foregroundStyle(isDark ? .white : .black)
+                .foregroundStyle(isDark ? Color.white : Color.black)
                 .opacity(progress)
             }
             .padding(size * 0.06)
@@ -92,11 +92,11 @@ struct WeekRow: View {
                 ForEach(0..<7, id: \.self) { i in
                     VStack(spacing: 5) {
                         Circle()
-                            .fill(week.days[i] == .full ? .white : .clear)
-                            .strokeBorder(week.days[i] == .none ? Color(white: 0.24) : .white, lineWidth: 2)
+                            .fill(week.days[i] == .full ? Color.white : Color.clear)
+                            .strokeBorder(week.days[i] == .none ? Color(white: 0.24) : Color.white, lineWidth: 2)
                             .frame(width: 30, height: 30)
                         Text(names[i]).font(.system(size: 14, weight: i == week.today ? .bold : .regular))
-                            .foregroundStyle(i == week.today ? .white : .secondary)
+                            .foregroundStyle(i == week.today ? Color.white : Color.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement()
