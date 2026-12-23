@@ -1,0 +1,620 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		D4D3E1978FBBF285136D5300 = {
+			isa = PBXBuildFile;
+			fileRef = FEC813C4C8710DE1651F985D;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		2807DA13734E4284B327DE0F = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = F88DE283332D0AA9DEC38424;
+			remoteInfo = LetsWalk;
+		};
+		6BF830EA98E79C16C73F2F14 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = F88DE283332D0AA9DEC38424;
+			remoteInfo = LetsWalk;
+		};
+		B7BD4E7F3D75E8241E5FDC7B = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 07E83F932AF738C9E7324E9C;
+			remoteInfo = WalkWidget;
+		};
+		269605D45C104F12CBCDC8FB = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D4D3E1978FBBF285136D5300,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29BED717451F6698365015BA = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "App-Info.plist";
+			sourceTree = "<group>";
+		};
+		6E3B708F69B74D86CF65AA57 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Widget-Info.plist";
+			sourceTree = "<group>";
+		};
+		88A511DA6B151546C0C9E9B2 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = LetsWalk.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C51D7D6A415299AE0280BA57 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = LetsWalkTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		DB9F90A5C1EA5E7CED3677B4 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = LetsWalkUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FEC813C4C8710DE1651F985D = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = WalkWidget.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		39144A68195D889735DD712B = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WalkWidget;
+			sourceTree = "<group>";
+		};
+		40372BA9A786CA5A587DEFA6 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LetsWalk;
+			sourceTree = "<group>";
+		};
+		67FED3BA27482DB6482F931C = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LetsWalkUITests;
+			sourceTree = "<group>";
+		};
+		6A0318EE0D4F97364A9364A9 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LetsWalkTests;
+			sourceTree = "<group>";
+		};
+		A01B5CB932856B6168E43F89 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6107E9B5279757B28C375D61 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E07B095AF09DD9274C3EDD43 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF8DDDEF27422D6AB32DC0BF = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9EC4AC1357AE11D6F045D40 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2245023265AE4CF87D02C8B6 = {
+			isa = PBXGroup;
+			children = (
+				29BED717451F6698365015BA,
+				6E3B708F69B74D86CF65AA57,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		86024CAD1E83101D97359D73 = {
+			isa = PBXGroup;
+			children = (
+				88A511DA6B151546C0C9E9B2,
+				FEC813C4C8710DE1651F985D,
+				C51D7D6A415299AE0280BA57,
+				DB9F90A5C1EA5E7CED3677B4,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				40372BA9A786CA5A587DEFA6,
+				A01B5CB932856B6168E43F89,
+				39144A68195D889735DD712B,
+				6A0318EE0D4F97364A9364A9,
+				67FED3BA27482DB6482F931C,
+				2245023265AE4CF87D02C8B6,
+				86024CAD1E83101D97359D73,
+			);
+			sourceTree = "<group>";
+		};
+		07E83F932AF738C9E7324E9C = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFEBF1F83E2E36F534363B6F;
+			buildPhases = (
+				A0922FD695F87CC751EE8970,
+				6107E9B5279757B28C375D61,
+				48D0867E471497792E4C8A7B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				39144A68195D889735DD712B,
+				A01B5CB932856B6168E43F89,
+			);
+			name = WalkWidget;
+			packageProductDependencies = (
+			);
+			productName = WalkWidget;
+			productReference = FEC813C4C8710DE1651F985D;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7F9778E3C4DB858684B44A29 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EAE3DE9E61F5F1F12EF23216;
+			buildPhases = (
+				547D44A8CE249F082067F24D,
+				E07B095AF09DD9274C3EDD43,
+				75F1BEBF3AB0D6AEA6FD1730,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3EC1FB7485A015CA5E727034,
+			);
+			fileSystemSynchronizedGroups = (
+				67FED3BA27482DB6482F931C,
+			);
+			name = LetsWalkUITests;
+			packageProductDependencies = (
+			);
+			productName = LetsWalkUITests;
+			productReference = DB9F90A5C1EA5E7CED3677B4;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A2936EA88B72BEBED8B03325 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 788E5660A75C2C366AFBB8D1;
+			buildPhases = (
+				E3C25D62D453476DB897812E,
+				EF8DDDEF27422D6AB32DC0BF,
+				BA3EAEDB48636C142F31B7C2,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FCC6F3D59ABE1CA9501873D0,
+			);
+			fileSystemSynchronizedGroups = (
+				6A0318EE0D4F97364A9364A9,
+			);
+			name = LetsWalkTests;
+			packageProductDependencies = (
+			);
+			productName = LetsWalkTests;
+			productReference = C51D7D6A415299AE0280BA57;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F88DE283332D0AA9DEC38424 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA5AA49CE1CF09957D2CCD41;
+			buildPhases = (
+				A6C55D5E4354E2E4DA8612C8,
+				F9EC4AC1357AE11D6F045D40,
+				F7E945A9ADF4102081944F5A,
+				269605D45C104F12CBCDC8FB,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				88E5308763096C98F485A811,
+			);
+			fileSystemSynchronizedGroups = (
+				40372BA9A786CA5A587DEFA6,
+				A01B5CB932856B6168E43F89,
+			);
+			name = LetsWalk;
+			packageProductDependencies = (
+			);
+			productName = LetsWalk;
+			productReference = 88A511DA6B151546C0C9E9B2;
+			productType = "com.apple.product-type.application";
+		};
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A2936EA88B72BEBED8B03325 = {
+						TestTargetID = F88DE283332D0AA9DEC38424;
+					};
+					7F9778E3C4DB858684B44A29 = {
+						TestTargetID = F88DE283332D0AA9DEC38424;
+					};
+				};
+			};
+			buildConfigurationList = 9E69C5AB188AE8FE872E6BEB;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 86024CAD1E83101D97359D73;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F88DE283332D0AA9DEC38424,
+				07E83F932AF738C9E7324E9C,
+				A2936EA88B72BEBED8B03325,
+				7F9778E3C4DB858684B44A29,
+			);
+		};
+		48D0867E471497792E4C8A7B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		75F1BEBF3AB0D6AEA6FD1730 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA3EAEDB48636C142F31B7C2 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7E945A9ADF4102081944F5A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		547D44A8CE249F082067F24D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0922FD695F87CC751EE8970 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6C55D5E4354E2E4DA8612C8 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3C25D62D453476DB897812E = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3EC1FB7485A015CA5E727034 = {
+			isa = PBXTargetDependency;
+			target = F88DE283332D0AA9DEC38424;
+			targetProxy = 6BF830EA98E79C16C73F2F14;
+		};
+		88E5308763096C98F485A811 = {
+			isa = PBXTargetDependency;
+			target = 07E83F932AF738C9E7324E9C;
+			targetProxy = B7BD4E7F3D75E8241E5FDC7B;
+		};
+		FCC6F3D59ABE1CA9501873D0 = {
+			isa = PBXTargetDependency;
+			target = F88DE283332D0AA9DEC38424;
+			targetProxy = 2807DA13734E4284B327DE0F;
+		};
+		12EBAB5AC6E844F74C414A1B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Let's Walk";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk;
+			};
+			name = Release;
+		};
+		1A10D075C980297275246924 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Let's Walk";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk.widget;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		26FE5BC4E7F1E25FFE133D57 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LetsWalk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LetsWalk";
+			};
+			name = Debug;
+		};
+		5413434DA9BCF0193308942F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		676D66D09FD06051993278EE = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Let's Walk";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk;
+			};
+			name = Debug;
+		};
+		705448489B41BA2B6AA7E6FE = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8753F58281BF37861B521181 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Let's Walk";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk.widget;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		D29CF5315F9BFD11A57E01DB = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk.uitests;
+				TEST_TARGET_NAME = LetsWalk;
+			};
+			name = Release;
+		};
+		DD1F718A67A9E6CB7DF22790 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LetsWalk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LetsWalk";
+			};
+			name = Release;
+		};
+		DDB452FBDD29BEF0A0CF8139 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.satish3kcollab.letswalk.uitests;
+				TEST_TARGET_NAME = LetsWalk;
+			};
+			name = Debug;
+		};
+		788E5660A75C2C366AFBB8D1 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26FE5BC4E7F1E25FFE133D57,
+				DD1F718A67A9E6CB7DF22790,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9E69C5AB188AE8FE872E6BEB = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				705448489B41BA2B6AA7E6FE,
+				5413434DA9BCF0193308942F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA5AA49CE1CF09957D2CCD41 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				676D66D09FD06051993278EE,
+				12EBAB5AC6E844F74C414A1B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFEBF1F83E2E36F534363B6F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A10D075C980297275246924,
+				8753F58281BF37861B521181,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EAE3DE9E61F5F1F12EF23216 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDB452FBDD29BEF0A0CF8139,
+				D29CF5315F9BFD11A57E01DB,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}
