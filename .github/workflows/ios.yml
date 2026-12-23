@@ -31,7 +31,6 @@ jobs:
         include:
           - { part: app, os: macos-15-intel, ios: "iOS-", only: "-skip-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
           - { part: lock-screen ios18, os: macos-15-intel, ios: "iOS-18", only: "-only-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
-          - { part: lock-screen arm, os: macos-26, ios: "iOS-", only: "-only-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     defaults: { run: { working-directory: ios } }

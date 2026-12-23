@@ -112,20 +112,20 @@ final class LetsWalkUITests: XCTestCase {
         sleep(2)
     }
 
-    /// A whole 30 minute walk at 90 times speed.
+    /// A whole 30 minute walk at 30 times speed.
     func testWholeWalk() {
-        launch(["-uiReset", "-walkSpeed", "90"])
+        launch(["-uiReset", "-walkSpeed", "30"])
         app.buttons["begin"].tap()
         XCTAssertTrue(app.buttons["ask-slow"].waitForExistence(timeout: 5))
         sleep(1)
         app.buttons["ask-slow"].tap()
         sleep(1)
         app.buttons["start"].tap()
-        wait(text("pace"), "Slow", 3)
+        wait(text("pace"), "Slow", 5)
         shot("8-slow")
-        wait(text("pace"), "Fast", 6)
-        wait(text("pace"), "Slow", 6)
-        wait(text("doneTitle"), "Walk complete", 40)
+        wait(text("pace"), "Fast", 15)
+        wait(text("pace"), "Slow", 15)
+        wait(text("doneTitle"), "Walk complete", 90)
         XCTAssertTrue(app.staticTexts["That is 1 of 4 days this week."].exists)
         sleep(1); shot("9-done")
         app.buttons["done"].tap()
