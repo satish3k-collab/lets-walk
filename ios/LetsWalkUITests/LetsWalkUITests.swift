@@ -46,12 +46,16 @@ final class LetsWalkUITests: XCTestCase {
         XCTAssertNotEqual(text("left").label, held, "resume must run the timer")
         XCUIDevice.shared.press(.home)
         sleep(4); shot("5-background")
-        lockAndWake()
-        shot("5b-locked")
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let round = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Round 1 of 5'")).firstMatch
-        let shown = round.waitForExistence(timeout: 5)
-        if !shown { print("SPRINGBOARD " + springboard.debugDescription.replacingOccurrences(of: "\n", with: "\nSPRINGBOARD ")) }
+        var shown = false
+        for attempt in 1...6 where !shown {   // the first drawing is slow on a cold simulator, and the screen sleeps again
+            lockAndWake()
+            shown = round.waitForExistence(timeout: 6)
+            print("SPRINGBOARD attempt \(attempt) shown \(shown)")
+        }
+        shot("5b-locked")
+        for line in springboard.debugDescription.split(separator: "\n") where line.contains("label:") { print("SPRINGBOARD \(line)") }
         XCTAssertTrue(shown, "the countdown must show on the lock screen")
         app.activate()
         sleep(1)
