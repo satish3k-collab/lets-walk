@@ -24,6 +24,13 @@ jobs:
         if: failure()
         run: grep -E "error:" build.log | sort -u | head -20 | sed 's/^/::error::/'
   test:
+    name: test (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: app, only: "-skip-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
+          - { part: lock-screen, only: "-only-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
     runs-on: macos-15-intel
     timeout-minutes: 35
     defaults: { run: { working-directory: ios } }
@@ -34,18 +41,30 @@ jobs:
           set -o pipefail
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone') and 'Pro' in x['name']][-1])")
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
-          xcodebuild test -project LetsWalk.xcodeproj -scheme LetsWalk -destination "id=$ID" -parallel-testing-enabled NO -resultBundlePath result.xcresult 2>&1 | tee build.log | grep -E "error:|warning:|Test Case|TEST|skipped|SPRINGBOARD"
+          xcodebuild test -project LetsWalk.xcodeproj -scheme LetsWalk -destination "id=$ID" -parallel-testing-enabled NO ${{ matrix.only }} -resultBundlePath result.xcresult 2>&1 | tee build.log | grep -E "error:|warning:|Test Case|TEST|skipped"
       - name: Show errors
         if: failure()
         run: grep -E "error:|XCTAssert|failed" build.log | sort -u | head -20 | sed 's/^/::error::/'
-      - name: Lock screen countdown log and crash reports
-        if: always()
-        run: |
-          xcrun simctl spawn booted log show --last 15m --style compact --predicate 'subsystem == "LetsWalk" OR (process CONTAINS "WidgetRenderer" AND messageType >= 16)' | tail -40 | cut -c1-300 || true
-          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -5); do echo "CRASH $f"; head -c 1500 "$f"; echo; done
       - name: Collect screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
+      - name: Lock screen diagnosis
+        if: always() && matrix.part == 'lock-screen'
+        run: |
+          xcrun simctl spawn booted log show --last 10m --style compact --predicate 'subsystem == "LetsWalk" OR process == "WalkWidget" OR (process IN {"chronod","liveactivitiesd"} AND messageType >= 16) OR (eventMessage CONTAINS "letswalk" AND messageType >= 16)' | grep -vi "keybag" | cut -c1-500 | tail -60 || true
+          ls -t ~/Library/Logs/DiagnosticReports | head
+          python3 - <<'PY'
+          import json, subprocess, base64
+          for t in json.load(open("shots/manifest.json")):
+              seen = set()
+              for a in sorted(t["attachments"], key=lambda a: a["suggestedHumanReadableName"], reverse=True):
+                  n = a["suggestedHumanReadableName"]
+                  if not n.startswith("L") or n[:2] in seen: continue
+                  seen.add(n[:2])
+                  subprocess.run(["sips", "-Z", "900", "-s", "format", "jpeg", "-s", "formatOptions", "55", "shots/" + a["exportedFileName"], "--out", "s.jpg"], capture_output=True)
+                  b = base64.b64encode(open("s.jpg", "rb").read()).decode()
+                  for i in range(0, len(b), 4000): print("SHOT", n[:2], b[i:i + 4000])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: screenshots, path: ios/shots, if-no-files-found: ignore }
+        with: { name: "screenshots-${{ matrix.part }}", path: ios/shots, if-no-files-found: ignore }

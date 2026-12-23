@@ -46,17 +46,6 @@ final class LetsWalkUITests: XCTestCase {
         XCTAssertNotEqual(text("left").label, held, "resume must run the timer")
         XCUIDevice.shared.press(.home)
         sleep(4); shot("5-background")
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let round = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Round 1 of 5'")).firstMatch
-        var shown = false
-        for attempt in 1...6 where !shown {   // the first drawing is slow on a cold simulator, and the screen sleeps again
-            lockAndWake()
-            shown = round.waitForExistence(timeout: 6)
-            print("SPRINGBOARD attempt \(attempt) shown \(shown)")
-        }
-        shot("5b-locked")
-        for line in springboard.debugDescription.split(separator: "\n") where line.contains("label:") { print("SPRINGBOARD \(line)") }
-        XCTAssertTrue(shown, "the countdown must show on the lock screen")
         app.activate()
         sleep(1)
         app.buttons["end"].tap()
@@ -82,6 +71,29 @@ final class LetsWalkUITests: XCTestCase {
         app.buttons["end"].tap()
         app.alerts.buttons["End walk"].tap()
         wait(text("doneTitle"), "Walk ended")
+    }
+
+    func testLockScreenCountdown() {
+        launch(["-uiReset"])
+        app.buttons["begin"].tap()
+        XCTAssertTrue(app.buttons["ask-fast"].waitForExistence(timeout: 5))
+        sleep(1)
+        app.buttons["ask-fast"].tap()
+        sleep(1)
+        app.buttons["start"].tap()
+        wait(text("left"), "29:")
+        XCUIDevice.shared.press(.home)
+        sleep(5)
+        shot("L1-island")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let round = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Round 1 of 5'")).firstMatch
+        var shown = false
+        for attempt in 1...4 where !shown {
+            lockAndWake()
+            shown = round.waitForExistence(timeout: 6)
+            shot("L2-locked-\(attempt)")
+        }
+        XCTAssertTrue(shown, "the countdown must show on the lock screen")
     }
 
     private func lockAndWake() {

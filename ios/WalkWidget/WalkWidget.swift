@@ -11,7 +11,7 @@ struct WalkLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: WalkActivityAttributes.self) { context in
             HStack(spacing: 14) {
-                Badge(size: 54)
+                Badge()
                 VStack(alignment: .leading, spacing: 2) {
                     Text(context.state.pace.title).font(.title2.bold())
                     Text(subtitle(context.state)).font(.subheadline).foregroundStyle(.secondary)
@@ -25,7 +25,7 @@ struct WalkLiveActivity: Widget {
             .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { Badge(size: 44) }
+                DynamicIslandExpandedRegion(.leading) { Badge() }
                 DynamicIslandExpandedRegion(.center) {
                     VStack {
                         Text(context.state.pace.title).font(.title3.bold())
@@ -50,12 +50,9 @@ struct WalkLiveActivity: Widget {
     }
 }
 
+/// A 40 point bitmap: the system refuses Live Activity images larger than the space they are shown in.
 private struct Badge: View {
-    let size: Double
-    var body: some View {
-        Image("Shoe").resizable().scaledToFit().background(.white).clipShape(Circle()).frame(width: size, height: size)
-            .accessibilityHidden(true)
-    }
+    var body: some View { Image("Badge").accessibilityHidden(true) }
 }
 
 private struct Countdown: View {
