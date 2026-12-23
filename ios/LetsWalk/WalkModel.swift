@@ -174,6 +174,7 @@ final class WalkModel {
     func returnedToForeground() {
         cues.returnedToForeground()
         tick()
+        if screen == .walk { showActivity() }
         if screen == .home { refreshHome() }
     }
 

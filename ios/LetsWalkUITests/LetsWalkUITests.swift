@@ -92,6 +92,14 @@ final class LetsWalkUITests: XCTestCase {
             lockAndWake()
             shown = round.waitForExistence(timeout: 6)
             shot("L2-locked-\(attempt)")
+            if !shown {   // a cold simulator can time out on the first drawing; opening the app asks again
+                springboard.swipeUp()
+                app.activate()
+                sleep(8)
+                XCUIDevice.shared.press(.home)
+                sleep(2)
+                shot("L3-island-\(attempt)")
+            }
         }
         XCTAssertTrue(shown, "the countdown must show on the lock screen")
     }

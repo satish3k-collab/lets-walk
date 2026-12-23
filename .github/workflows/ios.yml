@@ -29,9 +29,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { part: app, only: "-skip-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
-          - { part: lock-screen, only: "-only-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
-    runs-on: macos-15-intel
+          - { part: app, os: macos-15-intel, ios: "iOS-", only: "-skip-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
+          - { part: lock-screen ios18, os: macos-15-intel, ios: "iOS-18", only: "-only-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
+          - { part: lock-screen arm, os: macos-26, ios: "iOS-", only: "-only-testing:LetsWalkUITests/LetsWalkUITests/testLockScreenCountdown" }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     defaults: { run: { working-directory: ios } }
     steps:
@@ -39,7 +40,7 @@ jobs:
       - name: Test in the simulator
         run: |
           set -o pipefail
-          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone') and 'Pro' in x['name']][-1])")
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if '${{ matrix.ios }}' in k for x in d[k] if x['name'].startswith('iPhone') and 'Pro' in x['name']][-1])")
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
           xcodebuild test -project LetsWalk.xcodeproj -scheme LetsWalk -destination "id=$ID" -parallel-testing-enabled NO ${{ matrix.only }} -resultBundlePath result.xcresult 2>&1 | tee build.log | grep -E "error:|warning:|Test Case|TEST|skipped"
       - name: Show errors
@@ -49,9 +50,10 @@ jobs:
         if: always()
         run: xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
       - name: Lock screen diagnosis
-        if: always() && matrix.part == 'lock-screen'
+        if: always() && startsWith(matrix.part, 'lock-screen')
         run: |
           xcrun simctl spawn booted log show --last 10m --style compact --predicate 'subsystem == "LetsWalk" OR process == "WalkWidget" OR (process IN {"chronod","liveactivitiesd"} AND messageType >= 16) OR (eventMessage CONTAINS "letswalk" AND messageType >= 16)' | grep -vi "keybag" | cut -c1-500 | tail -60 || true
+          xcodebuild -version; xcrun simctl list devices booted
           ls -t ~/Library/Logs/DiagnosticReports | head
           python3 - <<'PY'
           import json, subprocess, base64

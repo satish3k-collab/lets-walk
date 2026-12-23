@@ -11,6 +11,8 @@ final class WalkActivity {
 
     func show(_ state: WalkActivityAttributes.ContentState) {
         let content = ActivityContent(state: state, staleDate: state.pausedRemaining == nil ? state.legEnd.addingTimeInterval(5) : nil)
+        // The system can end it by itself, so start a fresh one when that happens.
+        if let state = activity?.activityState, state == .ended || state == .dismissed { activity = nil }
         if let activity {
             enqueue { await activity.update(content) }
         } else if ActivityAuthorizationInfo().areActivitiesEnabled {
