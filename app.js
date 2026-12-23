@@ -89,12 +89,15 @@ function freeScreen() { const l = lock; lock = null; l?.release().catch(() => {}
 /* ---------- the walk ---------- */
 let active = false, running = false, mode = store.get("mode", "pocket");
 let base = 0, since = 0, shownLeg = -1, lastCue = 0, savedAt = 0;
-const elapsed = () => mode === "pocket" ? track.currentTime : base + (running ? (Date.now() - since) / 1000 : 0);
+let startAt = 0, tapped = 0, seenT = 0, seenAt = 0, early = 0, blocked = false;
+const trackTime = () => track.readyState < 1 ? startAt : track.currentTime;   // nothing loaded yet: still at the start point
+const elapsed = () => mode === "pocket" ? trackTime() : base + (running ? (Date.now() - since) / 1000 : 0);
 
 function begin(from) {
   active = true; shownLeg = -1; savedAt = from; base = from; lastCue = from ? from : -1;
   mode = store.get("mode", "pocket");
   useOrder(from);
+  blocked = false; early = 0; startAt = from;
   if (mode === "pocket") { session("playback"); track.currentTime = from; }
   play(); show("walk"); draw();
 }
@@ -105,13 +108,30 @@ function useOrder(resuming) {
   buildTrack();
 }
 function play() {
+  wakeCtx();   // must happen inside the tap, so the backup cues are allowed to sound
   if (mode === "pocket") {
+    startAt = seenT = trackTime(); tapped = seenAt = Date.now();
     setRunning(true);
-    track.play().catch(e => {
-      if (e.name === "AbortError" || !active) return;
-      base = track.currentTime || base; mode = "music"; play();   // no track playback: use the on-screen clock
-    });
-  } else { session("ambient"); wakeCtx(); since = Date.now(); setRunning(true); }
+    track.play().catch(() => { if (active && running && mode === "pocket") useBackupClock(); });
+  } else {
+    if (!blocked) session("ambient");
+    since = Date.now(); setRunning(true);
+  }
+}
+/* Some browsers and in-app previews refuse, stall or instantly pause the track.
+   Never let that freeze the walk: carry on from the same second with the ordinary clock. */
+function useBackupClock() {
+  base = Math.max(startAt, trackTime()) + (Date.now() - seenAt) / 1000;
+  lastCue = base === 0 ? -1 : startAt === 0 && base < 3 ? -1 : base;
+  mode = "music"; blocked = true;
+  track.pause();
+  since = Date.now(); setRunning(true); draw();
+}
+function checkTrack() {
+  if (!active || !running || mode !== "pocket" || document.hidden) return;
+  const t = trackTime();
+  if (t !== seenT) { seenT = t; seenAt = Date.now(); }
+  else if (Date.now() - seenAt > 2000) useBackupClock();
 }
 function pause() {
   if (mode === "pocket") { setRunning(false); track.pause(); }
@@ -146,7 +166,7 @@ function draw() {
   $("small").textContent = `Round ${Math.floor(leg / 2) + 1} of ${LEGS / 2}`;
   $("arc").setAttribute("stroke-dasharray", `${into / LEG * 100} 100`);
   bars.forEach((b, i) => b.style.setProperty("--f", Math.max(0, Math.min(1, t / LEG - i)) * 100 + "%"));
-  $("left").textContent = `${clock(TOTAL - t)} left in your walk`;
+  $("left").textContent = `${clock(TOTAL - t)} left in your walk` + (blocked ? ". Keep the screen on." : "");
   keep();
 }
 function cueUpTo(t) {
@@ -156,7 +176,7 @@ function cueUpTo(t) {
     if (l) hit.push(...ticks(at));
     if (l < LEGS) hit.push([at, paceOf(l)]);
   }
-  for (const [at, kind] of hit) if (at > lastCue && at <= t && t - at < 1.2) playCue(kind);
+  for (const [at, kind] of hit) if (at > lastCue && at <= t && t - at < 2.6 && (kind !== "tick" || t - at < 1.2)) playCue(kind);
   lastCue = t;
 }
 function lockScreen(pace, leg) {
@@ -277,7 +297,14 @@ function setFirst(pace) { store.set("first", pace); $("f-" + pace).checked = tru
 $("f-" + first).checked = true;
 
 /* calls, headphones and the lock screen can pause the track: follow it */
-track.addEventListener("pause", () => { if (active && mode === "pocket" && running) setRunning(false); });
+track.addEventListener("pause", () => {
+  if (!active || mode !== "pocket" || !running) return;
+  // Paused almost before it played, or soon after the tap twice in a row: the browser did it, not the walker.
+  early = Date.now() - tapped < 2000 ? early + 1 : 0;
+  if (trackTime() - startAt < .4 || early > 1) useBackupClock();
+  else setRunning(false);
+});
+track.addEventListener("loadedmetadata", () => { if (active && mode === "pocket" && Math.abs(track.currentTime - startAt) > 2) track.currentTime = startAt; });
 track.addEventListener("play", () => { if (active && mode === "pocket" && !running) setRunning(true); });
 track.addEventListener("timeupdate", draw);
 if ("mediaSession" in navigator) {
@@ -285,9 +312,10 @@ if ("mediaSession" in navigator) {
   on("play", () => { if (active && !running) play(); });
   on("pause", () => { if (active && running) pause(); });
 }
-setInterval(draw, 250);
+setInterval(() => { checkTrack(); draw(); }, 250);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
+  seenAt = Date.now();
   holdScreen(); draw();
   if (body.dataset.view === "home") drawHome();
 });
