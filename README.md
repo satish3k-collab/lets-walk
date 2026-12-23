@@ -1,0 +1,14 @@
+# Let's Walk
+
+Japanese interval walking timer: 30 minutes, alternating 3 minutes slow and 3 minutes fast.
+A static, installable web app with no build step and no dependencies.
+
+- Run locally: `python3 -m http.server 8000`, then open http://localhost:8000
+- Host: serve this folder from any static HTTPS host. All paths are relative, so a sub-path works.
+- Releasing: bump `CACHE` in `sw.js` when you change files. Installed copies update on the next open.
+
+The walk is one generated audio track (silence plus cues) whose position is the clock,
+because phones suspend page timers when the screen locks but keep playing audio.
+Walk history stays in the browser's localStorage.
+
+Fonts: Manrope and Zen Kaku Gothic New, subset, under the SIL Open Font License (see `fonts/`).

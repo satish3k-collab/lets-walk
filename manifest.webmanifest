@@ -1,0 +1,13 @@
+{
+  "name": "Let's Walk: interval walking",
+  "short_name": "Let's Walk",
+  "description": "Japanese interval walking: 30 minutes, 3 slow and 3 fast.",
+  "id": "./", "start_url": "./", "scope": "./",
+  "display": "standalone", "orientation": "portrait",
+  "background_color": "#000000", "theme_color": "#000000",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
