@@ -20,11 +20,11 @@ body:not([data-view=welcome]) #welcome,body:not([data-view=home]) #home,body:not
 
 /* the disc is the logo on the first screen and the timer on every other */
 #disc{position:absolute;z-index:1;top:0;left:50%;width:var(--d);height:var(--d);pointer-events:none;
-  transform:translate(-50%,calc(var(--cw)*(1 - var(--p)) + var(--cy)*var(--p) - 50%)) scale(calc(.5 + .5*var(--p)));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  transform:translate(-50%,calc(var(--cw)*(1 - var(--p)) + var(--cy)*var(--p) - 50%)) scale(calc(.62 + .38*var(--p)));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 #face{position:absolute;inset:6%;border-radius:50%;display:grid;place-content:center;text-align:center;background:#fff;color:#000;transition:background .6s,color .6s}
 [data-pace=slow] #face{background:var(--dark);color:#fff}
 #big,#small{opacity:var(--p)}
-#mark{position:absolute;inset:0;fill:none;stroke:currentColor;stroke-width:10.5;stroke-linecap:round;opacity:calc(1 - var(--p)*1.7)}
+#mark{position:absolute;inset:0;border-radius:50%;opacity:calc(1 - var(--p)*1.7)}
 #big{font-size:calc(var(--d)*.26);font-weight:600;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #small{font-weight:600;font-size:max(14px,calc(var(--d)*.05));margin-top:.5em}
 #ring{position:absolute;inset:0;transform:rotate(-90deg);opacity:0;transition:opacity .4s}
