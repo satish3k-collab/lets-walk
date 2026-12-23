@@ -50,7 +50,7 @@ h1{font-size:min(14vw,8vh,68px);letter-spacing:-.05em;margin:.12em 0 .22em}
   padding:calc(var(--cy) + var(--d)/2 + 18px) max(22px,env(safe-area-inset-right,0px)) calc(var(--bot) + 14px) max(22px,env(safe-area-inset-left,0px))}
 .strip{display:flex;gap:5px;align-items:flex-end;height:36px}
 .strip i{flex:1;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--f,0%),var(--off) 0);--c:#fff;--off:#3a3a3a}
-.strip i:nth-child(even){height:36px}
+[data-first=slow] .strip i:nth-child(even),[data-first=fast] .strip i:nth-child(odd){height:36px}
 #home .strip i{--f:100%}
 #home h2{font-size:20px;text-align:center}
 #week{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;margin-top:12px;text-align:center;font-size:14px;color:var(--soft)}
@@ -82,7 +82,17 @@ label b{display:block;font-size:17px}
 label span{color:var(--soft)}label b{color:var(--ink)}
 input[type=radio]{appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border-radius:50%;border:2px solid var(--soft)}
 input:checked{border:7px solid #fff}
-#sound .row{margin-bottom:20px}#sound .row button{background:var(--line)}
+#settings .row{margin-bottom:20px}#settings .row button{background:var(--line)}
+
+.pick{grid-template-columns:1fr 1fr;gap:12px}
+.pick button{border-radius:22px;padding:22px 14px;font-weight:500;font-size:15px;line-height:1.4;background:#000;border:2px solid #fff}
+.pick button+button{background:#fff;color:#000}
+.pick b{display:block;font-size:28px;letter-spacing:-.03em;margin-bottom:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;padding:4px;border-radius:99px;background:var(--line)}
+.seg label{position:relative;padding:0;border:0}
+.seg input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:99px;cursor:pointer}
+.seg span{flex:1;padding:10px;text-align:center;font-weight:700;color:#fff;border-radius:99px;pointer-events:none;z-index:1}
+.seg input:checked{background:#fff}.seg input:checked+span{color:#000}
 
 @media(max-height:600px){.panel{gap:6px}.now p{font-size:16px}}
 @media(max-height:480px) and (orientation:landscape){

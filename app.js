@@ -8,7 +8,9 @@ const store = {
   set(k, v) { try { localStorage.setItem("walk." + k, JSON.stringify(v)); } catch {} }
 };
 const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-const paceOf = leg => leg % 2 ? "fast" : "slow";
+const other = pace => pace === "slow" ? "fast" : "slow";
+let first = store.get("first", "slow");   // pace of the first 3 minutes of the current walk
+const paceOf = leg => leg % 2 ? other(first) : first;
 const COPY = {
   slow: ["Slow", "Easy stroll. Let your breathing settle."],
   fast: ["Fast", "Long steps, arms swinging. Short sentences only."]
@@ -44,8 +46,12 @@ function pcm(seconds, cues) {
   return out;
 }
 const ticks = end => [3, 2, 1].map(n => [end - n, "tick"]);
+let trackFirst = null;
 function buildTrack() {
-  const round = pcm(LEG * 2, [[0, "slow"], ...ticks(LEG), [LEG, "fast"], ...ticks(LEG * 2)]);
+  if (trackFirst === first) return;
+  trackFirst = first;
+  if (track.src) URL.revokeObjectURL(track.src);
+  const round = pcm(LEG * 2, [[0, first], ...ticks(LEG), [LEG, other(first)], ...ticks(LEG * 2)]);
   const tail = pcm(4, [[0, "done"]]);
   const size = round.byteLength * LEGS / 2 + tail.byteLength;
   const h = new DataView(new ArrayBuffer(44));
@@ -88,8 +94,15 @@ const elapsed = () => mode === "pocket" ? track.currentTime : base + (running ? 
 function begin(from) {
   active = true; shownLeg = -1; savedAt = from; base = from; lastCue = from ? from : -1;
   mode = store.get("mode", "pocket");
+  useOrder(from);
   if (mode === "pocket") { session("playback"); track.currentTime = from; }
   play(); show("walk"); draw();
+}
+/* a resumed walk keeps the order it began with; a new one follows the setting */
+function useOrder(resuming) {
+  first = (resuming && store.get("now", null)?.first) || store.get("first", "slow");
+  body.dataset.first = first;
+  buildTrack();
 }
 function play() {
   if (mode === "pocket") {
@@ -114,7 +127,7 @@ function setRunning(on) {
 }
 function keep(force) {
   const t = elapsed();
-  if (force || Math.abs(t - savedAt) >= 5) { savedAt = t; store.set("now", { t, at: Date.now() }); }
+  if (force || Math.abs(t - savedAt) >= 5) { savedAt = t; store.set("now", { t, first, at: Date.now() }); }
 }
 
 function draw() {
@@ -195,10 +208,11 @@ function drawHome() {
   }));
   $("weekline").textContent = w.full >= GOAL ? `${w.full} days walked this week` : w.full ? `${w.full} of ${GOAL} days this week` : `Aim for ${GOAL} days this week`;
   const r = resumable();
+  useOrder(r);
   $("start").textContent = r ? "Resume walk" : "Start walk";
   $("over").hidden = !r;
   $("big").textContent = clock(r ? TOTAL - r : TOTAL);
-  $("small").textContent = r ? "left in your walk" : "5 rounds of slow and fast";
+  $("small").textContent = r ? "left in your walk" : `5 rounds, ${first} first`;
   body.dataset.pace = "fast";
 }
 function resumable() {
@@ -212,7 +226,10 @@ function show(v) {
   body.dataset.view = v;
   VIEWS.forEach(x => $(x).inert = x !== v);
   if (v !== "welcome") lift(1);
-  if (v === "home") drawHome();
+  if (v === "home") {
+    drawHome();
+    if (!store.get("first", null) && !$("ask").open) $("ask").showModal();
+  }
 }
 const lift = p => document.documentElement.style.setProperty("--p", p);
 
@@ -254,6 +271,11 @@ document.querySelectorAll("[name=mode]").forEach(r => {
   r.addEventListener("change", () => store.set("mode", r.value));
 });
 
+$("ask").addEventListener("close", () => { if ($("ask").returnValue) setFirst($("ask").returnValue); });
+document.querySelectorAll("[name=first]").forEach(r => r.addEventListener("change", () => setFirst(r.value)));
+function setFirst(pace) { store.set("first", pace); $("f-" + pace).checked = true; drawHome(); }
+$("f-" + first).checked = true;
+
 /* calls, headphones and the lock screen can pause the track: follow it */
 track.addEventListener("pause", () => { if (active && mode === "pocket" && running) setRunning(false); });
 track.addEventListener("play", () => { if (active && mode === "pocket" && !running) setRunning(true); });
@@ -270,7 +292,7 @@ document.addEventListener("visibilitychange", () => {
   if (body.dataset.view === "home") drawHome();
 });
 
-buildTrack(); drawHome();
+drawHome();
 if (window === window.top && "serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }

@@ -1,6 +1,7 @@
 # Let's Walk
 
 Japanese interval walking timer: 30 minutes, alternating 3 minutes slow and 3 minutes fast.
+The first pace is chosen on first use and can be changed in Settings.
 A static, installable web app with no build step and no dependencies.
 
 - Run locally: `python3 -m http.server 8000`, then open http://localhost:8000

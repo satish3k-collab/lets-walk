@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Let's Walk</title>
-<meta name="claude:search" content="A Japanese interval walking timer for phones. Swipe up to begin, then follow a 30 minute walk that alternates 3 minutes slow and 3 minutes fast, with sound cues, pause, and a weekly record. Black and white, with a timer disc that turns solid white for fast and dark for slow. Also called IWT or 3-3 walking, similar to an interval timer.">
+<meta name="claude:search" content="A Japanese interval walking timer for phones. Swipe up to begin, then follow a 30 minute walk that alternates 3 minutes slow and 3 minutes fast, starting with whichever you choose, with sound cues, pause, and a weekly record. Black and white, with a timer disc that turns solid white for fast and dark for slow. Also called IWT or 3-3 walking, similar to an interval timer.">
 <meta name="description" content="Japanese interval walking: 30 minutes, 3 slow and 3 fast.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -15,11 +15,11 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-view="welcome" data-pace="fast">
+<body data-view="welcome" data-pace="fast" data-first="slow">
 
 <div id="disc" aria-hidden="true">
   <svg id="ring" viewBox="0 0 200 200"><circle class="rail" cx="100" cy="100" r="97"/><circle id="arc" cx="100" cy="100" r="97" pathLength="100" stroke-dasharray="0 100"/></svg>
-  <div id="face"><svg id="mark" viewBox="0 0 100 100"><path d="M34 69l8-20M53 69l16-40"/></svg><b id="big">30:00</b><span id="small">5 rounds of slow and fast</span></div>
+  <div id="face"><svg id="mark" viewBox="0 0 100 100"><path d="M34 69l8-20M53 69l16-40"/></svg><b id="big">30:00</b><span id="small">5 rounds, slow first</span></div>
 </div>
 
 <main id="welcome" class="view">
@@ -41,7 +41,7 @@
   <div class="acts">
     <button id="start" class="go" type="button">Start walk</button>
     <button id="over" type="button" hidden>Start over from 30:00</button>
-    <div class="row"><button type="button" data-open="guide">How to pace it</button><button type="button" data-open="sound">Sound</button></div>
+    <div class="row"><button type="button" data-open="guide">How to pace it</button><button type="button" data-open="settings">Settings</button></div>
   </div>
 </main>
 
@@ -71,16 +71,32 @@
   <form method="dialog"><button class="go">Got it</button></form>
 </dialog>
 
-<dialog id="sound" aria-labelledby="sh">
-  <h2 id="sh">Sound</h2>
+<dialog id="ask" aria-labelledby="ah">
+  <h2 id="ah">How do you want to start?</h2>
+  <p>Pick the pace for your first 3 minutes. You can change it later in Settings.</p>
+  <form method="dialog" class="pick">
+    <button id="ask-slow" value="slow"><b>Slow</b>Warm up first. The usual way.</button>
+    <button id="ask-fast" value="fast"><b>Fast</b>Go brisk first, finish easy.</button>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="sh">
+  <h2 id="sh">Settings</h2>
   <fieldset>
-    <legend>While I walk</legend>
+    <legend>First 3 minutes</legend>
+    <div class="seg">
+      <label><input type="radio" name="first" id="f-slow" value="slow"><span>Slow</span></label>
+      <label><input type="radio" name="first" id="f-fast" value="fast"><span>Fast</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Sound while I walk</legend>
     <label><input type="radio" name="mode" id="m-pocket" value="pocket"><span><b>Phone in my pocket</b>Cues keep playing with the screen locked. Other music will pause.</span></label>
     <label><input type="radio" name="mode" id="m-music" value="music"><span><b>With my own music</b>Cues play over your music. The screen has to stay on.</span></label>
   </fieldset>
   <p>Learn the cues, so you never need to look:</p>
   <div class="row"><button type="button" data-cue="fast">Speed up</button><button type="button" data-cue="slow">Slow down</button></div>
-  <form method="dialog"><button class="go">Save</button></form>
+  <form method="dialog"><button class="go">Done</button></form>
 </dialog>
 
 <dialog id="quit" aria-labelledby="qh">
