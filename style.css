@@ -1,10 +1,11 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Zen;src:url(fonts/zen-500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{color-scheme:dark;--ink:#fff;--soft:#a3a3a3;--line:#2e2e2e;--dark:#171717;
+:root{--vh:1vh;color-scheme:dark;--ink:#fff;--soft:#a3a3a3;--line:#2e2e2e;--dark:#171717;
   --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
-  --d:min(74vw,41vh,430px);--cy:calc(var(--top) + 30px + var(--d)/2);--cw:33vh;--p:0}
+  --d:min(74vw,calc(41*var(--vh)),430px);--cy:calc(var(--top) + 30px + var(--d)/2);--cw:calc(33*var(--vh));--p:0}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;background:#000;overflow:hidden;overscroll-behavior:none}
+@supports(height:1dvh){:root{--vh:1dvh}}
+html,body{touch-action:manipulation;height:100%;margin:0;background:#000;overflow:hidden;overscroll-behavior:none}
 body{color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 h1,h2,p,ol,dl,dd{margin:0;padding:0}
 h1,h2{font-weight:700;line-height:1.08;letter-spacing:-.03em}
@@ -36,9 +37,9 @@ body:not([data-view=welcome]) #welcome,body:not([data-view=home]) #home,body:not
 #welcome{z-index:2;overflow:hidden;touch-action:none;cursor:grab}
 #waves{position:absolute;top:var(--cw);left:50%;width:calc(var(--d)*1.5);transform:translate(-50%,-50%) scale(calc(1 + var(--p)*.7));fill:none;stroke:#fff;opacity:calc(1 - var(--p)*2)}
 #waves circle:nth-child(1){stroke-opacity:.34}#waves circle:nth-child(2){stroke-opacity:.22}#waves circle:nth-child(3){stroke-opacity:.14}#waves circle:nth-child(4){stroke-opacity:.08}
-#welcome header{position:absolute;top:61vh;left:0;right:0;padding:0 16px;text-align:center;opacity:calc(1 - var(--p)*2);transform:translateY(calc(var(--p)*-12vh))}
+#welcome header{position:absolute;top:calc(61*var(--vh));left:0;right:0;padding:0 16px;text-align:center;opacity:calc(1 - var(--p)*2);transform:translateY(calc(var(--p)*calc(-12*var(--vh))))}
 .jp{font-family:Zen,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px;letter-spacing:.3em;text-indent:.3em;color:var(--soft)}
-h1{font-size:min(14vw,8vh,68px);letter-spacing:-.05em;margin:.12em 0 .22em}
+h1{font-size:min(14vw,calc(8*var(--vh)),68px);letter-spacing:-.05em;margin:.12em 0 .22em}
 #welcome header p:last-child{color:var(--soft);font-size:17px}
 #swipe{position:absolute;left:50%;bottom:calc(var(--bot) + 18px);transform:translateX(-50%);display:grid;justify-items:center;gap:2px;white-space:nowrap;opacity:calc(1 - var(--p)*2);touch-action:none}
 #swipe svg{width:32px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:up 1.8s ease-in-out infinite}
@@ -61,12 +62,12 @@ h1{font-size:min(14vw,8vh,68px);letter-spacing:-.05em;margin:.12em 0 .22em}
 .acts{display:grid;gap:4px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row button{padding-inline:6px}
 .now{text-align:center}
-.now h2{font-size:min(11vw,6.4vh,48px)}
+.now h2{font-size:min(11vw,calc(6.4*var(--vh)),48px)}
 .now p{font-size:18px;color:var(--ink);margin:.4em auto 0;max-width:19em}
 #left{text-align:center;color:var(--soft)}
 #done .now{margin-block:auto}
 
-dialog{border:0;color:var(--ink);background:#161616;border-radius:26px 26px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;margin:auto auto 0;padding:26px 22px calc(var(--bot) + 18px)}
+dialog{border:0;color:var(--ink);background:#161616;border-radius:26px 26px 0 0;width:100%;max-width:520px;max-height:calc(92*var(--vh));overflow:auto;margin:auto auto 0;padding:26px 22px calc(var(--bot) + 18px)}
 dialog::backdrop{background:#000b}
 dialog h2{margin-bottom:16px}
 dialog p{margin-bottom:16px}
@@ -94,11 +95,11 @@ input:checked{border:7px solid #fff}
 .seg span{flex:1;padding:10px;text-align:center;font-weight:700;color:#fff;border-radius:99px;pointer-events:none;z-index:1}
 .seg input:checked{background:#fff}.seg input:checked+span{color:#000}
 
-@media(max-height:600px){.panel{gap:6px}.now p{font-size:16px}}
+@media(max-height:600px){button{min-height:44px}button.go{min-height:50px}.acts{gap:0}.panel{gap:6px}.now p{font-size:16px}}
 @media(max-height:480px) and (orientation:landscape){
-  :root{--d:min(80vh,44vw);--cy:50vh}
+  :root{--d:min(calc(80*var(--vh)),44vw);--cy:calc(50*var(--vh))}
   body:not([data-view=welcome]) #disc{left:27%}
   .panel{max-width:none;padding:14px 28px 14px 52%;justify-content:center}
-  :root{--cw:27vh}#welcome header{top:47vh}.jp,#welcome header p:last-child{display:none}h1{font-size:15vh}#swipe{bottom:4px}
+  :root{--cw:calc(27*var(--vh))}#welcome header{top:calc(47*var(--vh))}.jp,#welcome header p:last-child{display:none}h1{font-size:calc(15*var(--vh))}#swipe{bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

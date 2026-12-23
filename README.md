@@ -6,7 +6,7 @@ A static, installable web app with no build step and no dependencies.
 
 - Run locally: `python3 -m http.server 8000`, then open http://localhost:8000
 - Host: serve this folder from any static HTTPS host. All paths are relative, so a sub-path works.
-- Releasing: bump `CACHE` in `sw.js` when you change files. Installed copies update on the next open.
+- Releasing: bump `CACHE` in `sw.js` when you change files. Installed copies fetch the new set in the background and switch on a later open.
 
 The walk is one generated audio track (silence plus cues) whose position is the clock,
 because phones suspend page timers when the screen locks but keep playing audio.

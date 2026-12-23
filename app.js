@@ -3,13 +3,23 @@
 const LEG = 180, LEGS = 10, TOTAL = LEG * LEGS, GOAL = 4;
 const $ = id => document.getElementById(id);
 const body = document.body, track = $("track");
+/* localStorage, or plain memory when the browser refuses to save */
+const mem = {};
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem("walk." + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("walk." + k, JSON.stringify(v)); } catch {} }
+  get(k, d) {
+    if (k in mem) return mem[k] ?? d;
+    try { return JSON.parse(localStorage.getItem("walk." + k)) ?? d; } catch { return d; }
+  },
+  set(k, v) { try { localStorage.setItem("walk." + k, JSON.stringify(v)); delete mem[k]; } catch { mem[k] = v; } }
 };
+const isPace = v => v === "slow" || v === "fast";
+const savedFirst = () => { const v = store.get("first", null); return isPace(v) ? v : "slow"; };
+const savedMode = () => store.get("mode", null) === "music" ? "music" : "pocket";
+const savedLog = () => { const l = store.get("log", null); return Array.isArray(l) ? l.filter(e => e && e.at) : []; };
+const savedWalk = () => { const n = store.get("now", null); return n && n.t > 0 && n.at > 0 ? n : null; };
 const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const other = pace => pace === "slow" ? "fast" : "slow";
-let first = store.get("first", "slow");   // pace of the first 3 minutes of the current walk
+let first = savedFirst();   // pace of the first 3 minutes of the current walk
 const paceOf = leg => leg % 2 ? other(first) : first;
 const COPY = {
   slow: ["Slow", "Easy stroll. Let your breathing settle."],
@@ -87,15 +97,17 @@ async function holdScreen() {
 function freeScreen() { const l = lock; lock = null; l?.release().catch(() => {}); }
 
 /* ---------- the walk ---------- */
-let active = false, running = false, mode = store.get("mode", "pocket");
+let active = false, running = false, mode = savedMode();
 let base = 0, since = 0, shownLeg = -1, lastCue = 0, savedAt = 0;
-let startAt = 0, tapped = 0, seenT = 0, seenAt = 0, early = 0, blocked = false;
+let startAt = 0, tapped = 0, seenT = 0, seenAt = 0, stalled = 0, early = 0, blocked = false;
 const trackTime = () => track.readyState < 1 ? startAt : track.currentTime;   // nothing loaded yet: still at the start point
-const elapsed = () => mode === "pocket" ? trackTime() : base + (running ? (Date.now() - since) / 1000 : 0);
+const elapsed = () => mode === "pocket" ? trackTime() : base + (running ? Math.max(0, Date.now() - since) / 1000 : 0);
 
 function begin(from) {
+  const left = savedWalk();
+  if (!from && left?.t >= 60) logWalk(left.t, false, left.at);   // starting over keeps the minutes already walked
   active = true; shownLeg = -1; savedAt = from; base = from; lastCue = from ? from : -1;
-  mode = store.get("mode", "pocket");
+  mode = savedMode();
   useOrder(from);
   blocked = false; early = 0; startAt = from;
   if (mode === "pocket") { session("playback"); track.currentTime = from; }
@@ -103,14 +115,15 @@ function begin(from) {
 }
 /* a resumed walk keeps the order it began with; a new one follows the setting */
 function useOrder(resuming) {
-  first = (resuming && store.get("now", null)?.first) || store.get("first", "slow");
+  const was = resuming ? savedWalk()?.first : null;
+  first = isPace(was) ? was : savedFirst();
   body.dataset.first = first;
   buildTrack();
 }
 function play() {
   wakeCtx();   // must happen inside the tap, so the backup cues are allowed to sound
   if (mode === "pocket") {
-    startAt = seenT = trackTime(); tapped = seenAt = Date.now();
+    startAt = seenT = trackTime(); tapped = seenAt = Date.now(); stalled = 0;
     setRunning(true);
     track.play().catch(() => { if (active && running && mode === "pocket") useBackupClock(); });
   } else {
@@ -121,7 +134,7 @@ function play() {
 /* Some browsers and in-app previews refuse, stall or instantly pause the track.
    Never let that freeze the walk: carry on from the same second with the ordinary clock. */
 function useBackupClock() {
-  base = Math.max(startAt, trackTime()) + (Date.now() - seenAt) / 1000;
+  base = Math.max(startAt, trackTime()) + stalled / 1000;
   lastCue = base === 0 ? -1 : startAt === 0 && base < 3 ? -1 : base;
   mode = "music"; blocked = true;
   track.pause();
@@ -129,9 +142,11 @@ function useBackupClock() {
 }
 function checkTrack() {
   if (!active || !running || mode !== "pocket" || document.hidden) return;
-  const t = trackTime();
-  if (t !== seenT) { seenT = t; seenAt = Date.now(); }
-  else if (Date.now() - seenAt > 2000) useBackupClock();
+  // Count stalled time in small steps, so a device waking from sleep is not mistaken for a blocked track.
+  const t = trackTime(), now = Date.now(), step = Math.max(0, Math.min(500, now - seenAt));
+  seenAt = now;
+  if (t !== seenT) { seenT = t; stalled = 0; } else stalled += step;
+  if (stalled > 2000) useBackupClock();
 }
 function pause() {
   if (mode === "pocket") { setRunning(false); track.pause(); }
@@ -188,14 +203,16 @@ function lockScreen(pace, leg) {
     });
   } catch {}
 }
+function logWalk(seconds, full, at = Date.now()) { store.set("log", [...savedLog(), { at, s: Math.round(seconds), full }]); }
 function finish(seconds, full) {
   if (!active) return;
+  document.querySelectorAll("dialog[open]").forEach(d => d.close(""));
   const wasMusic = mode === "music";
   active = false; setRunning(false); store.set("now", null);
   if (full) { if (wasMusic) playCue("done"); }   // the track carries its own ending chime
   else track.pause();
   const mins = Math.floor(seconds / 60);
-  if (mins > 0) store.set("log", [...store.get("log", []), { at: Date.now(), s: Math.round(seconds), full }]);
+  if (mins > 0) logWalk(seconds, full);
   const n = weekStats().full;
   body.dataset.pace = "fast";
   $("big").textContent = clock(Math.floor(seconds));
@@ -211,7 +228,7 @@ function finish(seconds, full) {
 function weekStats() {
   const now = new Date(), today = (now.getDay() + 6) % 7;
   const day = i => new Date(now.getFullYear(), now.getMonth(), now.getDate() - today + i).getTime();
-  const log = store.get("log", []);
+  const log = savedLog();
   const days = Array.from({ length: 7 }, (_, i) => {
     const l = log.filter(e => e.at >= day(i) && e.at < day(i + 1));
     return l.some(e => e.full) ? "full" : l.length ? "part" : "";
@@ -236,19 +253,27 @@ function drawHome() {
   body.dataset.pace = "fast";
 }
 function resumable() {
-  const n = store.get("now", null);
+  const n = savedWalk();
   return n && n.t > 5 && n.t < TOTAL && Date.now() - n.at < 2 * 3600e3 ? n.t : 0;
 }
 
 /* ---------- views ---------- */
 const VIEWS = ["welcome", "home", "walk", "done"];
+let changedAt = -1e9;   // a second tap must not hit whatever button just appeared under the finger
+const settle = () => { changedAt = performance.now(); };
+document.addEventListener("click", e => {
+  if (performance.now() - changedAt < 400) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+function open(id) { if (!$(id).open) { $(id).showModal(); settle(); } }
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", settle));
 function show(v) {
+  settle();
   body.dataset.view = v;
   VIEWS.forEach(x => $(x).inert = x !== v);
   if (v !== "welcome") lift(1);
   if (v === "home") {
     drawHome();
-    if (!store.get("first", null) && !$("ask").open) $("ask").showModal();
+    if (!isPace(store.get("first", null))) open("ask");
   }
 }
 const lift = p => document.documentElement.style.setProperty("--p", p);
@@ -281,17 +306,17 @@ const bars = [...document.querySelectorAll("#walk .strip i")];
 $("start").addEventListener("click", () => begin(resumable()));
 $("over").addEventListener("click", () => begin(0));
 $("pause").addEventListener("click", () => { running ? pause() : play(); draw(); });
-$("end").addEventListener("click", () => { $("quit").returnValue = "stay"; $("quit").showModal(); });
+$("end").addEventListener("click", () => { $("quit").returnValue = "stay"; open("quit"); });
 $("quit").addEventListener("close", () => { if ($("quit").returnValue === "end") finish(elapsed(), false); });
 $("back").addEventListener("click", () => show("home"));
-document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => $(b.dataset.open).showModal()));
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => open(b.dataset.open)));
 document.querySelectorAll("[data-cue]").forEach(b => b.addEventListener("click", () => { session("playback"); wakeCtx(); playCue(b.dataset.cue); }));
 document.querySelectorAll("[name=mode]").forEach(r => {
   r.checked = r.value === mode;
   r.addEventListener("change", () => store.set("mode", r.value));
 });
 
-$("ask").addEventListener("close", () => { if ($("ask").returnValue) setFirst($("ask").returnValue); });
+$("ask").addEventListener("close", () => { if (isPace($("ask").returnValue)) setFirst($("ask").returnValue); });
 document.querySelectorAll("[name=first]").forEach(r => r.addEventListener("change", () => setFirst(r.value)));
 function setFirst(pace) { store.set("first", pace); $("f-" + pace).checked = true; drawHome(); }
 $("f-" + first).checked = true;
@@ -305,7 +330,7 @@ track.addEventListener("pause", () => {
   else setRunning(false);
 });
 track.addEventListener("loadedmetadata", () => { if (active && mode === "pocket" && Math.abs(track.currentTime - startAt) > 2) track.currentTime = startAt; });
-track.addEventListener("play", () => { if (active && mode === "pocket" && !running) setRunning(true); });
+track.addEventListener("play", () => { if (active && mode === "pocket" && !running) { seenAt = Date.now(); stalled = 0; setRunning(true); } });
 track.addEventListener("timeupdate", draw);
 if ("mediaSession" in navigator) {
   const on = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
@@ -315,7 +340,8 @@ if ("mediaSession" in navigator) {
 setInterval(() => { checkTrack(); draw(); }, 250);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
-  seenAt = Date.now();
+  seenAt = Date.now(); stalled = 0;
+  if (active && running && mode === "music") wakeCtx();
   holdScreen(); draw();
   if (body.dataset.view === "home") drawHome();
 });
